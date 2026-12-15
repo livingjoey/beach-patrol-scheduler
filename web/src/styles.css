@@ -94,6 +94,14 @@ a { color: var(--accent); }
 .pill.pub { background: var(--rail); color: #fff; border-color: var(--rail); }
 .warnpill { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn); cursor: pointer; }
 .okpill { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; }
+/* Published week: green header, green Published pill, red Unpublish button. */
+:root { --pub-bg: #e7f5e9; --pub-line: #7cc48a; --pub-strong: #2e7d32; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pub-bg: #11301c; --pub-line: #2f7a45; --pub-strong: #3f9a56; } }
+:root[data-theme="dark"] { --pub-bg: #11301c; --pub-line: #2f7a45; --pub-strong: #3f9a56; }
+.topbar:has(.pill.pub) { background: var(--pub-bg); border-bottom-color: var(--pub-line); box-shadow: inset 4px 0 0 var(--pub-strong); }
+.topbar .pill.pub { background: var(--pub-strong); border-color: var(--pub-strong); color: #fff; }
+.topbar.topbar:has(.pill.pub) .actions > .btn:last-child { background: var(--lc-red); border-color: var(--lc-red); color: #fff; }
+.topbar.topbar:has(.pill.pub) .actions > .btn:last-child:hover { background: #a61f1f; border-color: #a61f1f; }
 
 /* buttons & inputs */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line2); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--ink); white-space: nowrap; }

@@ -56,8 +56,15 @@ export function seedReference(db: DB): void {
         return lastId;
       };
       for (let n = 1; n <= 11; n++) {
-        const slots = n === 1 || n === 9 ? 6 : n === 11 ? 2 : 3;
+        const slots = n === 9 ? 6 : n === 11 ? 2 : 3;
         const id = add(`STAND-${n}`, 'stand', `Stand ${n}`, slots, 'Basic Qualified');
+        if (n === 1) {
+          // Stand 1: one supervisor, one EMT2 and one lifeguard.
+          const sid = (pos: number) => get<{ id: number }>(db, 'SELECT id FROM slots WHERE assignment_id = ? AND position = ?', id, pos)!.id;
+          run(db, "UPDATE slots SET name = 'Supervisor', criteria_mode = 'preset', preset_id = ? WHERE id = ?", preset('Supervisor'), sid(1));
+          run(db, "UPDATE slots SET name = 'EMT2', criteria_mode = 'custom', custom_rule_json = ? WHERE id = ?", JSON.stringify({ cert: 'EMT2' }), sid(2));
+          run(db, "UPDATE slots SET name = 'Lifeguard' WHERE id = ?", sid(3));
+        }
         if (slots === 6) {
           // Illustrative per-slot criteria from the brief (Basic, EMT, Basic, EMR, PWC2, Basic).
           const sid = (pos: number) => get<{ id: number }>(db, 'SELECT id FROM slots WHERE assignment_id = ? AND position = ?', id, pos)!.id;

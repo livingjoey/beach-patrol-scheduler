@@ -73,7 +73,8 @@ test('personnel profile: certifications toggle individually, days off and label 
 
 test('slots: add, rename, reorder, override criteria with a custom ANY/ALL rule', async () => {
   const list = (await api('GET', '/api/assignments?kind=stand')).body;
-  const stand1 = list[0];
+  assert.deepEqual(list[0].slots.map((x: any) => x.name), ['Supervisor', 'EMT2', 'Lifeguard']);
+  const stand1 = list.find((a: any) => a.displayName === 'Stand 9');
   assert.equal(stand1.slotCount, 6);
   assert.equal(list.find((a: any) => a.displayName === 'Stand 11').slotCount, 2);
   const slot = stand1.slots[2];
