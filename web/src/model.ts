@@ -251,8 +251,14 @@ export async function runSetup(opts: { identifier: string; displayName: string; 
     return a;
   };
   for (let n = 1; n <= 11; n++) {
-    const a = add(`STAND-${n}`, 'stand', `Stand ${n}`, n === 1 || n === 9 ? 6 : n === 11 ? 2 : 3, 'Basic Qualified');
-    if (n === 1 || n === 9) {
+    const a = add(`STAND-${n}`, 'stand', `Stand ${n}`, n === 9 ? 6 : n === 11 ? 2 : 3, 'Basic Qualified');
+    if (n === 1) {
+      // Stand 1: one supervisor, one EMT2 and one lifeguard.
+      a.slots[0] = { ...a.slots[0], name: 'Supervisor', mode: 'preset', presetId: byName('Supervisor') };
+      a.slots[1] = { ...a.slots[1], name: 'EMT2', mode: 'custom', rule: { cert: 'EMT2' } };
+      a.slots[2] = { ...a.slots[2], name: 'Lifeguard' };
+    }
+    if (n === 9) {
       a.slots[1] = { ...a.slots[1], mode: 'preset', presetId: byName('Medical Response Qualified') };
       a.slots[3] = { ...a.slots[3], mode: 'custom', rule: { cert: 'EMR' } };
       a.slots[4] = { ...a.slots[4], mode: 'custom', rule: { cert: 'PWC2' } };
